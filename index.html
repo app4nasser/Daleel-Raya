@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="الدعم الفني">
+<title>الاستجابة الذكية للدعم الفني</title>
+<meta name="claude:search" content="دليل عربي للحلول السريعة للأعطال التقنية المدرسية: الشاشة التفاعلية والطابعات وغيرها. يتيح البحث واتباع الخطوات واحدة بعد أخرى ثم الإبلاغ عن العطل، بواجهة تشبه تطبيقات الهاتف.">
+<meta name="theme-color" content="#0b5563">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef4f5;--card:#fff;--ink:#102a33;--soft:#52707a;--line:#d5e3e6;--brand:#0b5563;--on:#fff;--amber:#f5a915;--ok:#16835b;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#081a20;--card:#102a33;--ink:#e8f3f5;--soft:#9bb8c0;--line:#21434e;--brand:#0f6b7c;--ok:#45c794;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#081a20;--card:#102a33;--ink:#e8f3f5;--soft:#9bb8c0;--line:#21434e;--brand:#0f6b7c;--ok:#45c794;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.8 Alexandria,Tahoma,sans-serif;padding-bottom:96px}
+main{max-width:620px;margin:auto;padding:14px}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.screen{background:var(--brand);color:var(--on);border:7px solid #102a33;border-radius:18px;padding:22px 18px;box-shadow:0 8px 0 -3px #102a3355}
+h1{font-size:25px;line-height:1.5;font-weight:800}
+h2{font-size:18px;margin:26px 0 10px}
+input{width:100%;margin-top:16px;padding:12px 14px;border:0;border-radius:10px;background:#fff;color:#102a33}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;font-weight:600;font-size:14px}
+.cat i{display:block;font-style:normal;font-size:28px}
+.row{display:flex;gap:12px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line)}
+.row span{font-size:26px}.row b{display:block;font-weight:600}.row small{color:var(--soft)}
+.step{display:flex;gap:12px;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;cursor:pointer}
+.step em{flex:none;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800}
+.step[aria-pressed=true]{border-color:var(--ok)}.step[aria-pressed=true] em{background:var(--ok)}
+.bar{height:8px;background:var(--line);border-radius:9px;margin:14px 0;overflow:hidden}.bar div{height:100%;width:0;background:var(--ok);transition:width .3s}
+.btn{display:block;text-align:center;background:var(--amber);color:#102a33;font-weight:800;border-radius:14px;padding:13px;margin-top:16px}
+.note{color:var(--soft)}
+nav{position:fixed;bottom:0;inset-inline:0;display:flex;justify-content:space-around;background:var(--card);border-top:1px solid var(--line);padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px))}
+nav a{text-align:center;font-size:12px;min-width:70px;color:var(--soft)}nav a i{display:block;font-style:normal;font-size:22px}
+nav a[aria-current]{color:var(--ink);font-weight:800}
+dialog{margin:auto;width:min(92vw,380px);max-height:90vh;border:0;border-radius:20px;padding:16px;background:var(--card);color:var(--ink);text-align:center}
+dialog::backdrop{background:#000a}
+.pic{position:relative;height:150px;border-radius:14px;background:var(--brand);display:grid;place-items:center;font-size:72px;margin-bottom:8px;overflow:hidden}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.x{width:100%;margin-top:8px;padding:11px;border:1px solid var(--line);border-radius:14px;background:none;cursor:pointer}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav>
+<a href="#home"><i>🏠</i>الرئيسية</a>
+<a href="#guides"><i>🛠️</i>الحلول</a>
+<a href="https://forms.gle/3Wx5N7Fs1PTTw7dL9" target="_blank" rel="noopener"><i>📣</i>أبلغ عن عطل</a>
+<a href="#settings"><i>⚙️</i>إعدادات</a>
+</nav>
+<script>
+const form='https://forms.gle/3Wx5N7Fs1PTTw7dL9';
+let cats=[['screens','🖥️','الشاشات التفاعلية'],['printers','🖨️','الطابعات'],['network','📶','الاتصال والشبكات'],['computer','💻','الحاسوب والبرامج'],['audio','🔊','الأجهزة الصوتية'],['maintenance','🔧','الصيانة والدعم الفني'],['faq','❓','الأسئلة الشائعة'],['manuals','📘','إرشادات وأدلة الاستخدام']];
+let guides=[
+{id:'share',c:'screens',i:'📡',t:'التوصيل اللاسلكي بالشاشة التفاعلية',d:'برنامج IdeaShare',s:['تأكد من اتصال حاسوبك بنفس شبكة العرض الظاهرة في منتصف الشاشة (مثل شبكة class4/6).','اقرأ رمز العرض المكوّن من 8 أحرف الظاهر في منتصف الشاشة أو في الشريط العلوي الأيسر.','افتح برنامج IdeaShare على حاسوبك، وأدخل رمز العرض بدقة.','اضغط على خيار مشاركة الشاشة (Share Screen) ليبدأ العرض فوراً.']},
+{id:'restart',c:'screens',i:'🔌',t:'إعادة تشغيل الشاشة التفاعلية',d:'فصل الطاقة بأمان',s:['توجه للجهة الخلفية السفلية من الشاشة التفاعلية.','اضغط مفتاح الطاقة الرئيسي الموجود بجانب كيبل الكهرباء إلى وضع O (OFF)، أو افصل الكيبل برفق.','انتظر 30 ثانية لتفريغ الشحنة الكهربائية بالكامل.','أعد المفتاح إلى وضع التشغيل (ON)، ثم اضغط زر التشغيل في واجهة الشاشة.']},
+{id:'jam',c:'printers',i:'📄',t:'انحشار الورق',d:'آلات السحب والطابعات',s:['أطفئ الطابعة أو آلة السحب فوراً قبل فتح أي غطاء.','ارفع غطاء وحدة السحب العلوية وتأكد من عدم وجود أوراق عالقة بالداخل.','افتح الغطاء الجانبي برفق، واسحب الورقة العالقة بكلتا يديك ببطء في اتجاه خروج الورق دون تمزيقها.','تجنب لمس الأجزاء الساخنة، ثم أغلق الأغطية وأعد التشغيل.']}];
+const app=document.getElementById('app'),done={};
+const norm=s=>s.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+const rows=l=>l.map(g=>`<a class="row" href="#${g.id}"><span>${g.i}</span><div><b>${g.t}</b><small>${g.d}</small></div></a>`).join('');
+const report=t=>`<a class="btn" href="${form}" target="_blank" rel="noopener">${t}</a>`;
+function render(){
+ const h=location.hash.slice(1)||'home',g=guides.find(x=>x.id===h),c=cats.find(x=>x[0]===h);
+ if(g){
+  const d=done[h]||(done[h]=new Set());
+  app.innerHTML=`<h1>${g.t}</h1><p class="note">اضغط على كل خطوة بعد تنفيذها.</p><div class="bar"><div></div></div>${g.s.map((s,i)=>`<button class="step" data-i="${i}" aria-pressed="${d.has(i)}"><em>${i+1}</em><span>${s}</span></button>`).join('')}<p id="msg" role="status"></p>${report('لم تُحل المشكلة؟ أبلغ عن العطل')}`;
+  const update=()=>{app.querySelector('.bar div').style.width=d.size/g.s.length*100+'%';app.querySelector('#msg').textContent=d.size===g.s.length?'أكملتَ جميع الخطوات. إن استمر العطل فأبلغ عنه.':''};
+  app.querySelectorAll('.step').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;d.has(i)?d.delete(i):d.add(i);b.setAttribute('aria-pressed',d.has(i));update()});
+  update();
+ }else if(c){
+  const l=guides.filter(x=>x.c===h);
+  app.innerHTML=`<h1>${c[1]} ${c[2]}</h1>${l.length?rows(l):'<p class="note">لم تُضف حلول لهذا القسم بعد. إذا كان لديك عطل فأبلغ عنه.</p>'}${report('أبلغ عن عطل')}`;
+ }else if(h==='guides'){
+  app.innerHTML=`<h1>الحلول السريعة</h1><input id="q" type="search" placeholder="البحث" aria-label="البحث" style="border:1px solid var(--line)"><div id="res">${rows(guides)}</div>`;
+  app.querySelector('#q').oninput=e=>{const q=norm(e.target.value.trim()),l=guides.filter(x=>norm([x.t,x.d,...x.s].join(' ')).includes(q));app.querySelector('#res').innerHTML=l.length?rows(l):'<p class="note">لا توجد نتيجة.</p>'+report('أبلغ عن العطل')};
+ }else{
+  app.innerHTML=`<h2>أقسام الدليل</h2><div class="grid">${cats.map(x=>`<a class="cat" href="#${x[0]}"><i>${x[1]}</i>${x[2]}</a>`).join('')}</div>`;
+ }
+ document.querySelectorAll('nav a[href^="#"]').forEach(a=>{const on=a.hash==='#'+(g?'guides':h);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ scrollTo(0,0);
+}
+// ضع رابط تطبيق Google Apps Script بين العلامتين
+const API='https://script.google.com/macros/s/AKfycbyeUlop_Xw3yP8iU14AHYcgJhWdCarHeSJQVWpl4nE5lFJ0VnaouJCue-KfDcU0cs2E/exec';
+const esc=s=>String(s).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';');
+let raw={cats,guides},pass='';
+const male=d=>JSON.parse([["تأكدي", "تأكد"], ["اقرئي", "اقرأ"], ["افتحي", "افتح"], ["وأدخلي", "وأدخل"], ["اضغطي", "اضغط"], ["توجهي", "توجه"], ["افصلي", "افصل"], ["انتظري", "انتظر"], ["أعيدي", "أعد"], ["أطفئي", "أطفئ"], ["ارفعي", "ارفع"], ["وتأكدي", "وتأكد"], ["واسحبي", "واسحب"], ["تجنبي", "تجنب"], ["أغلقي", "أغلق"], ["أبلغي", "أبلغ"], ["جرّبي", "جرّب"], ["ابحثي", "ابحث"], ["أكملتِ", "أكملتَ"], ["اختاري", "اختر"], ["أكدي", "أكد"], ["ثبّتي", "ثبّت"]].reduce((t,[a,b])=>t.split(a).join(b),JSON.stringify(d)));
+function apply(d){d=male(d);raw=d;cats=d.cats.map(c=>c.map(esc));guides=d.guides.map(g=>({id:esc(g.id),c:g.c,i:esc(g.i),t:esc(g.t),d:esc(g.d),s:g.s.map(esc),img:/^https:\/\//.test(g.img||'')?esc(g.img):''}))}
+apply(raw);
+try{const c=localStorage.getItem('data');if(c)apply(JSON.parse(c))}catch(e){}
+async function load(){if(!API)return false;try{const r=await(await fetch(API,{cache:'no-store'})).json();if(r.data){apply(JSON.parse(r.data));try{localStorage.setItem('data',r.data)}catch(e){}}return true}catch(e){return false}}
+async function post(data){try{return(await(await fetch(API,{method:'POST',body:JSON.stringify({pass,data})})).json()).ok}catch(e){return false}}
+const F='style="margin:6px 0;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%;padding:11px;border-radius:10px;font:inherit"';
+const $=s=>app.querySelector(s),B=(a,t)=>`<button class="step" data-a="${a}">${t}</button>`;
+const bind=f=>app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>f(...b.dataset.a.split(':')));
+const say=t=>$('#m').textContent=t;
+async function save(d){say('جارٍ الحفظ…');if(await post(JSON.stringify(d))){apply(d);admin()}else say('تعذر الحفظ. تحقق من الاتصال.')}
+const copy=()=>JSON.parse(JSON.stringify(raw));
+function admin(){
+ if(!pass){app.innerHTML=`<h1>إدارة الدليل</h1><input id="p" type="password" placeholder="كلمة المرور" ${F}>${B('in','دخول')}<p id="m" role="status">${API?'':'لم يُربط التطبيق بحساب Google بعد.'}</p>`;
+  return bind(async()=>{if(!API)return;say('جارٍ التحقق…');pass=$('#p').value;if(await post()&&await load())admin();else{pass='';say('كلمة المرور خاطئة أو لا يوجد اتصال.')}})}
+ app.innerHTML=`<h1>إدارة الدليل</h1><p id="m" role="status"></p>${B('tips',raw.tips===false?'💡 البطاقات متوقفة للجميع: اضغط للتشغيل':'💡 البطاقات تعمل: اضغط للإيقاف للجميع')}${B('name','✍️ اسمك في الإعدادات: '+esc(raw.owner||'(لم يُكتب)'))}<h2>الحلول</h2>${B('g','➕ إضافة حل')}${guides.map((g,n)=>B('g:'+n,'✏️ '+g.t)).join('')}<h2>الأقسام</h2>${B('c','➕ إضافة قسم')}${cats.map((c,n)=>B('c:'+n,'✏️ '+c[1]+' '+c[2])).join('')}`;
+ bind((k,n)=>k==='name'?(v=>v!==null&&save({...copy(),owner:v.trim()}))(prompt('اكتب اسمك',raw.owner||'')):k==='tips'?save({...copy(),tips:raw.tips===false}):edit(k,n===undefined?-1:+n));
+}
+function edit(k,n){
+ const G=k==='g',o=G?raw.guides[n]:raw.cats[n];
+ app.innerHTML=`<h1>${n<0?'إضافة':'تعديل'} ${G?'حل':'قسم'}</h1>${G?`<select id="c" ${F}>${cats.map(c=>`<option value="${c[0]}">${c[2]}</option>`).join('')}</select><input id="t" placeholder="عنوان الحل" ${F}><input id="d" placeholder="وصف قصير" ${F}><input id="m2" type="url" dir="ltr" placeholder="رابط صورة البطاقة (اختياري) https://" ${F}><textarea id="s" rows="8" placeholder="كل خطوة في سطر" ${F}></textarea>`:`<input id="t" placeholder="اسم القسم" ${F}><input id="i" placeholder="رمز تعبيري مثل 🖨️" ${F}>`}${B('ok','💾 حفظ')}${n<0?'':B('del','🗑️ حذف')}${B('back','رجوع')}<p id="m" role="status"></p>`;
+ if(o){if(G){$('#c').value=o.c;$('#t').value=o.t;$('#d').value=o.d;$('#m2').value=o.img||'';$('#s').value=o.s.join('\n')}else{$('#t').value=o[2];$('#i').value=o[1]}}
+ bind(a=>{
+  if(a==='back')return admin();
+  const d=copy(),L=G?d.guides:d.cats;
+  if(a==='del'){if(!G&&d.guides.some(g=>g.c===o[0]))return say('احذف حلول هذا القسم أو انقلها أولاً.');if(confirm('تأكيد الحذف؟')){L.splice(n,1);save(d)}return}
+  const t=$('#t').value.trim();if(!t)return say('اكتب العنوان.');
+  let item;
+  if(G){const c=$('#c').value,s=$('#s').value.split('\n').map(x=>x.trim()).filter(Boolean);if(!s.length)return say('أضف خطوة واحدة على الأقل.');item={id:o?o.id:'g'+Date.now(),c,i:d.cats.find(x=>x[0]===c)[1],t,d:$('#d').value.trim(),s,img:$('#m2').value.trim()}}
+  else item=[o?o[0]:'c'+Date.now(),$('#i').value.trim()||'📁',t];
+  n<0?L.push(item):L[n]=item;save(d);
+ });
+}
+function tip(){
+ if(off()||raw.tips===false||!guides.length||location.hash==='#admin')return;
+ let n=0;try{n=+localStorage.getItem('tip')||0;localStorage.setItem('tip',n+1)}catch(e){}
+ const g=guides[n%guides.length],el=document.createElement('dialog');
+ el.innerHTML=`<div class="pic">${g.i}${g.img?`<img src="${g.img}" alt="" onerror="this.remove()">`:''}</div><small>💡 معلومة سريعة</small><h2>${g.t}</h2><p>${g.s[0]}</p><a class="btn" href="#${g.id}">عرض الخطوات</a><button class="x">إغلاق</button>`;
+ document.body.append(el);
+ el.onclose=()=>el.remove();
+ el.querySelector('.x').onclick=el.querySelector('a').onclick=()=>el.close();
+ el.showModal();
+}
+let ask=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});
+function install(){
+ let seen;try{seen=localStorage.getItem('seen');localStorage.setItem('seen',1)}catch(e){}
+ if(seen||matchMedia('(display-mode: standalone)').matches||navigator.standalone)return false;
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),and=/android/i.test(navigator.userAgent);
+ const steps=ios?['افتح الرابط في متصفح Safari.','اضغط زر المشاركة ⬆️.','اختر «إضافة إلى الشاشة الرئيسية».','اضغط «إضافة».']:and?['افتح الرابط في متصفح Chrome.','اضغط النقاط الثلاث ⋮.','اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».','أكد التثبيت.']:['افتح الرابط في Chrome أو Edge.','اضغط رمز التثبيت في شريط العنوان، أو من قائمة المتصفح اختر التثبيت.'];
+ const el=document.createElement('dialog');
+ el.innerHTML=`<h2>📲 ثبّت التطبيق على جهازك</h2><ol style="text-align:start">${steps.map(x=>`<li>${x}</li>`).join('')}</ol><button class="btn" style="width:100%;border:0">تثبيت الآن</button><button class="x">إغلاق</button>`;
+ document.body.append(el);el.onclose=()=>el.remove();
+ el.querySelector('.x').onclick=()=>el.close();
+ const b=el.querySelector('.btn');b.hidden=true;
+ setTimeout(()=>{if(ask){b.hidden=false;b.onclick=()=>{ask.prompt();el.close()}}},1500);
+ el.showModal();return true;
+}
+const off=()=>{try{return localStorage.getItem('tipsOff')==='1'}catch(e){return false}};
+function settings(){
+ const item=(id,t)=>`<button class="step" id="${id}">${t}</button>`;
+ app.innerHTML=`<h1>الإعدادات</h1>${item('tg',off()?'💡 البطاقات متوقفة: اضغط للتفعيل':'💡 البطاقات مفعّلة: اضغط للإيقاف')}${item('sh','📤 مشاركة التطبيق')}<a class="step" href="#admin">🔐 إدارة الدليل</a><p id="m" role="status"></p><p class="note" style="text-align:center;margin-top:24px">${raw.owner?esc(raw.owner):''}</p>`;
+ app.querySelector('#tg').onclick=()=>{try{localStorage.setItem('tipsOff',off()?'0':'1')}catch(e){}settings()};
+ app.querySelector('#sh').onclick=async()=>{const url=location.href.split('#')[0];try{if(navigator.share)await navigator.share({title:document.title,url});else{await navigator.clipboard.writeText(url);app.querySelector('#m').textContent='تم نسخ الرابط.'}}catch(e){if(e.name!=='AbortError')app.querySelector('#m').textContent=url}};
+ document.querySelectorAll('nav a[href^="#"]').forEach(a=>a.hash==='#settings'?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+}
+function route(){const h=location.hash;h==='#admin'?(admin(),scrollTo(0,0)):h==='#settings'?(settings(),scrollTo(0,0)):render()}
+addEventListener('hashchange',route);route();load().then(ok=>{if(ok&&location.hash!=='#admin')route();if(!first)tip()});
+const first=install();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
